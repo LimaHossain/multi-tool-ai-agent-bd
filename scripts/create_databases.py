@@ -1,10 +1,12 @@
 from datasets import load_dataset
+
 import sqlite3
-import pandas as pd
 
 inst_dataset = load_dataset("Mahadih534/Institutional-Information-of-Bangladesh")
 hosp_dataset = load_dataset("Mahadih534/all-bangladeshi-hospitals")
 rest_dataset = load_dataset("Mahadih534/Bangladeshi-Restaurant-Data")
+
+import pandas as pd
 
 inst_df = inst_dataset["train"].to_pandas()
 hosp_df = hosp_dataset["train"].to_pandas()

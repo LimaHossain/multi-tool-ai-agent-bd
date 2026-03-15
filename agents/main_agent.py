@@ -5,7 +5,8 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from langchain.agents import initialize_agent, AgentType
 from langchain.llms import HuggingFacePipeline
-from transformers import AutoTokenizer, AutoModelForSeq2SeqLM, pipeline
+from transformers import AutoTokenizer, AutoModelForSeq2SeqLM
+from transformers import pipeline
 
 from tools.hospitals_tool import hospitals_db_tool
 from tools.institutions_tool import institutions_db_tool
@@ -28,12 +29,11 @@ model_name = "google/flan-t5-base"
 tokenizer = AutoTokenizer.from_pretrained(model_name)
 model = AutoModelForSeq2SeqLM.from_pretrained(model_name)
 
-pipe = pipeline(
-    task="text2text-generation",
-    model=model,
-    tokenizer=tokenizer,
-    max_length=256
-)
+from transformers import pipeline
+
+pipe = pipeline(task="text2text-generation", model="t5-small")
+result = pipe("Translate English to French: Hello world")
+print(result)
 
 llm = HuggingFacePipeline(pipeline=pipe)
 
